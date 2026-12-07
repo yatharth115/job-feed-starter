@@ -5,4 +5,4 @@
 5. Checked by hand: /jobs?city=Bangalore and ?city=BANGALORE give the same 23 jobs, all "Bengaluru", sorted newest first. ?city=Pune&q=analyst works.
 6. Threw away: a "6 months" rule and a multi-name date-field guess. Neither was backed by the data.
 7. AI (Claude) wrote most of the code. I ran the tests and fixed a NameError caused by a leftover duplicate _date_key.
-8. Not done: not deployed, no tests of my own for search(), fresher_only=False and no-match cases not checked. Data quirk: "Senior Software Engineer" with "0-2 yrs" counts as fresher, as per the spec.
+8. Added tests/test_search.py (6 tests: city case/alias, newest-first, fresher_only, title search, no-match, dedupe). Not done: not deployed, the HTTP endpoint was only tested by hand in the browser. Data quirk: "Senior Software Engineer" with "0-2 yrs" counts as fresher, per the spec.
