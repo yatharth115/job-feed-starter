@@ -4,5 +4,5 @@
 4. Added search() in jobfeed/feed.py and GET /jobs (FastAPI). Sorted newest first by posted_on (ISO dates, so string sort works).
 5. Checked by hand: /jobs?city=Bangalore and ?city=BANGALORE give the same 23 jobs, all "Bengaluru", sorted newest first. ?city=Pune&q=analyst works.
 6. Threw away: a "6 months" rule and a multi-name date-field guess. Neither was backed by the data.
-7. AI (Claude) wrote most of the code. I ran the tests and fixed a NameError caused by a leftover duplicate _date_key.
+7. AI (Claude) wrote the three bug fixes, search(), the endpoint and the first 6 tests in tests/test_search.py. I ran everything, applied fixes from tracebacks (one NameError came from a leftover duplicate _date_key), verified the endpoint in the browser, and wrote 3 edge-case tests myself (empty q, city with spaces, fresher_only=False with city).
 8. Added tests/test_search.py (6 tests: city case/alias, newest-first, fresher_only, title search, no-match, dedupe). Not done: not deployed, the HTTP endpoint was only tested by hand in the browser. Data quirk: "Senior Software Engineer" with "0-2 yrs" counts as fresher, per the spec.
